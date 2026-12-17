@@ -2,6 +2,7 @@
 
 -- docker exec -it postgres psql -U yalla_user -d yalla_eats (opens an SQL terminal connected to the database "yalla_eats")
 
+
 CREATE TYPE type_cuisine AS ENUM ('marocaine', 'italienne', 'streetfood', 'healthy', 'dessert');
 
 CREATE TABLE restaurants (
@@ -12,6 +13,9 @@ CREATE TABLE restaurants (
     ouvert BOOLEAN DEFAULT 'true',
     date_inscription DATE DEFAULT CURRENT_DATE
 );
+
+-- \d restaurants (to verify the structure of "restaurants" table )
+
 
 CREATE TABLE plats (
     plat_id SERIAL PRIMARY KEY, 
@@ -25,5 +29,4 @@ CREATE TABLE plats (
     restaurant_id INT NOT NULL REFERENCES restaurants(restaurant_id) ON DELETE CASCADE
 );
 
--- \d plats (to verify the structure of a plats table )
--- \d restaurants (to verify the structure of a restaurants table )
+-- \d plats (to verify the structure of "plats" table )
